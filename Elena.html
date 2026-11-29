@@ -1,1 +1,109 @@
-
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>imissyou elena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0709;--ink:#f3dfe6;--mute:#c7a9b5;--line:#4a2f3a;--acc:#ff5c9a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;animation:fade 1.4s ease .1s forwards}
+canvas:focus-visible{outline:2px solid var(--acc);outline-offset:-4px}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){canvas{animation:none;opacity:1}}
+.bot{position:fixed;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;text-align:center;font-size:13px;color:var(--mute)}
+.bot p{margin:0;text-shadow:0 1px 8px #000}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{pointer-events:auto;font:inherit;color:var(--ink);background:rgba(10,7,9,.6);border:1px solid var(--line);border-radius:4px;padding:7px 16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+button.love{border-color:var(--acc);color:var(--acc)}
+button.love:not(:disabled){animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(255,92,154,.45)}}
+.ov{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 30%,rgba(46,20,32,.92),rgba(10,7,9,.97));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .6s ease}
+.ov.show{opacity:1}
+.ov[hidden]{display:none}
+.fl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fl span{position:absolute;bottom:-2em;color:rgba(255,160,200,.4);white-space:nowrap;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.6}100%{opacity:0;transform:translateY(-115vh)}}
+.x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:5;width:42px;height:42px;padding:0;font-size:18px;border-radius:50%}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;transition:transform 1s ease,opacity .8s ease,visibility 0s}
+.read .stage{transform:translateY(30vh);opacity:0;pointer-events:none;visibility:hidden;transition:transform 1s ease,opacity .8s ease,visibility 0s 1s}
+.tap{margin:0;color:var(--mute);font-size:13px;text-align:center;transition:opacity .5s}
+.opened .tap{opacity:0}
+.env{--w:min(88vw,440px);position:relative;width:var(--w);height:calc(var(--w)*.66);perspective:1100px;cursor:pointer;animation:bob 4s ease-in-out infinite}
+.opened .env{animation:none;cursor:default}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.env>*{position:absolute}
+.back{inset:0;background:#cfae7c;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.lt{left:6%;right:6%;top:5%;height:82%;background:#fbf3e2 repeating-linear-gradient(transparent 0 15px,rgba(120,80,60,.14) 15px 16px);border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s}
+.opened .lt{transform:translateY(-58%)}
+.pk{inset:0}
+.pk.l{background:#e3c593;clip-path:polygon(0 0,52% 56%,0 100%)}
+.pk.r{background:#dcbd89;clip-path:polygon(100% 0,48% 56%,100% 100%)}
+.pk.b{background:#ebd1a3;clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.to{left:0;right:0;bottom:8%;text-align:center;font:600 clamp(22px,6vw,30px)/1 Caveat,"Segoe Print","Bradley Hand",cursive;color:#6b3a46;z-index:3;pointer-events:none}
+.flap{left:0;right:0;top:0;height:58%;background:#efd6a9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:4;transition:transform .8s ease,z-index 0s .5s}
+.opened .flap{transform:rotateX(180deg);z-index:-1;background:#d9b987}
+.seal{left:50%;top:58%;width:clamp(48px,13vw,60px);height:clamp(48px,13vw,60px);padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);z-index:5;cursor:pointer;color:#ffd9e6;font-size:24px;background:radial-gradient(circle at 35% 30%,#ff7aa8,#c2185b 60%,#7d0f3c);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.3);animation:pulse2 2s ease-in-out infinite;transition:opacity .35s,transform .35s}
+@keyframes pulse2{50%{box-shadow:0 4px 10px rgba(0,0,0,.45),0 0 22px rgba(255,92,154,.75),inset 0 -3px 6px rgba(0,0,0,.3)}}
+.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.4);pointer-events:none;animation:none}
+.stage::before{content:"";position:absolute;inset:0;margin:auto;width:min(120vw,720px);height:min(120vw,720px);background:radial-gradient(circle,rgba(255,150,190,.2),rgba(255,150,190,0) 62%);animation:glow 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes glow{50%{opacity:.5;transform:scale(1.08)}}
+.popping .env{animation:shake .4s ease}
+@keyframes shake{20%{transform:translateX(-5px) rotate(-1.2deg)}40%{transform:translateX(5px) rotate(1.2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.popping .seal{animation:pop .36s ease forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.3) rotate(-10deg)}100%{transform:translate(-50%,-50%) scale(.2);opacity:0}}
+.bh{left:50%;top:58%;z-index:6;color:#ff7aa8;pointer-events:none;animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1)}}
+.paper{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(92vw,580px);background:#f7edda;border-radius:4px;box-shadow:0 20px 70px rgba(0,0,0,.6);transform:translateX(-50%) translateY(38%) scale(.55);transform-origin:50% 100%;opacity:0;visibility:hidden;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .9s ease,visibility 0s 1.2s}
+.read .paper{transform:translateX(-50%);opacity:1;visibility:visible;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .25s,opacity .9s ease .25s,visibility 0s}
+.sheet{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:44px clamp(22px,6vw,48px) 40px;outline:none;border-radius:4px;background:repeating-linear-gradient(transparent 0 35px,rgba(120,80,60,.13) 35px 36px) 0 44px local;display:flex;flex-direction:column}
+.sheet p{margin:0 0 36px;font:400 clamp(22px,2.6vw,26px)/36px Caveat,"Segoe Print","Bradley Hand",cursive;color:#3b2a2f;opacity:0;filter:blur(3px);transform:translateY(8px);transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s ease}
+.sheet p.in{opacity:1;filter:none;transform:none}
+.sheet .to2{font-size:clamp(28px,3.4vw,34px);color:#8a2a52}
+.sheet .end{font-size:clamp(28px,4.4vw,40px);line-height:46px;color:#b3225d;text-align:center;margin-top:6px}
+.sheet .end-btn{align-self:center;flex:none;color:#3b2a2f;background:transparent;border-color:rgba(60,40,45,.35)}
+@media (prefers-reduced-motion:reduce){button.love,.env,.seal{animation:none!important}.stage,.paper,.lt,.flap,.seal,.ov{transition:none!important}.sheet p{transition:none;opacity:1;filter:none;transform:none}.fl,.bh{display:none}.stage::before{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="button" aria-label="Buwan na gawa sa mga letrang imissyou elena. Pindutin para basagin."></canvas>
+<div class="bot">
+<div class="row"><button id="l" class="love" disabled>Basahin ang mensahe</button><button id="m" aria-pressed="true" disabled>May kulay</button><button id="r" disabled>Ulitin</button></div>
+<p id="h">Pindutin ang buwan.</p>
+</div>
+<div id="ov" class="ov" role="dialog" aria-modal="true" aria-label="Mensahe" hidden>
+<div class="fl" id="fl" aria-hidden="true"></div>
+<button id="x" class="x" aria-label="Isara ang mensahe">✕</button>
+<div class="stage">
+<div class="env" id="env">
+<div class="back"></div>
+<div class="lt" aria-hidden="true"></div>
+<i class="pk l"></i><i class="pk r"></i><i class="pk b"></i>
+<div class="to">Elena</div>
+<div class="flap"></div>
+<button id="seal" class="seal" aria-label="Buksan ang sobre">♥</button>
+</div>
+<p class="tap">Pindutin ang selyo para buksan</p>
+</div>
+<div class="paper">
+<article class="sheet" id="sc" tabindex="-1">
+<p class="to2">Elena,</p>
+<p>Siguro sa subong, indi ko pa kaya nga batunun nga wala ka na, Elena, kay kasakit gid ya kag kabug-at sa dughan. But despite everything, thankful gid ko ya dyapon nga nakilala taka. Thank you sa tanan, sa efforts mo, sa time, kag sa mga memories nga gin-share mo sa akon. Pasensya na gid kung may mga bagay nga wala ko nahimo sing insakto and kong complicated gif ang situation naton. Siguro nag-abot lang kita sa sala nga panahon kag sala nga time.</p>
+<p>I hope nga mangin happy ka permi kag makuha mo ang tanan nga deserve mo. Indi ko man paglimtan ang tanan nga moments naton, kay bisan ano pa ang matabo, nangin special ka gid sakon elena and always kana maga sabay sa mga friends mo a and sa mga cm mo man hindi ko gusto makita ka nga ikaw lang isa tas may gina paminsar and ang gusto ko elena nga mangin happy kalang perme biskan may problema ka smile lang a.</p>
+<p>Miss tana ka subra, Elena. Kung pwede lang tani, indi lang ni anay matapos ang tanan. Gusto ko pa tani nga maistoryahanay pa kita kag mabalik sa mga moments ngakong ano kita sang una una. Pero kabalo ko nga indi tanan nga gusto naton matabo, matabo gid. I hope nga kung madumduman mo ako someday.</p>
+<p>Thank you for being part of my life. Maybe we met at the wrong time, but I’ll never regret meeting you. Goodbye for now and this is the last message and last ko nga pangungulit simo, Elena.</p>
+<p class="end">Palangga taka and imissyousomuch byebye my tikalon elena. ❤️🥲</p>
+<button id="c2" class="end-btn">Isara</button>
+</article>
+</div>
+</div>
+<script>
+const SRC="data:image/jpeg;base64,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
